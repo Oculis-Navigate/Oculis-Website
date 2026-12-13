@@ -2,7 +2,6 @@
     import { router } from "./router.svelte.js";
     import NavBar from "./lib/Navbar.svelte";
     import Partners from "./lib/Partners.svelte";
-    import Demo from "./lib/Demo.svelte";
     import WorkInProgress from "./lib/WorkInProgress.svelte";
     import Milestones from "./lib/Milestones.svelte";
     import Press from "./lib/Press.svelte";
@@ -38,7 +37,6 @@
         <span id="top" class="anchor-target" aria-hidden="true"></span>
         <WorkInProgress />
         <Partners />
-        <Demo />
         <div data-preview="evidence">
             <Milestones />
             <Press />

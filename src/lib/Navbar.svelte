@@ -1,7 +1,7 @@
 <script lang="ts">
     const sections = [
-        { number: "01", label: "Wearable", href: "#wearable" },
-        { number: "02", label: "How it works", href: "#product" },
+        { number: "01", label: "How it works", href: "#product" },
+        { number: "02", label: "Smart glasses", href: "#wearable" },
         { number: "03", label: "Where we’ve been", href: "#progress" },
         { number: "04", label: "Press", href: "#press" },
     ];
@@ -30,7 +30,7 @@
         <a
             class="nav-cta"
             href="#early-access"
-            aria-label="Join wearable early access">Early access</a
+            aria-label="Join the smart glasses pilot">Join the pilot</a
         >
     </nav>
 </header>

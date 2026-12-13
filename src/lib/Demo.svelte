@@ -8,9 +8,9 @@
     ];
 
     const wearableFeatures = [
-        "Private, on-device visual recognition",
-        "Clear audio and haptic guidance",
-        "A dedicated, hands-free form",
+        "A camera in the frame to read bus numbers",
+        "Audio and vibration alerts",
+        "Image processing on the glasses for privacy",
     ];
 </script>
 
@@ -21,13 +21,14 @@
     aria-labelledby="product-heading"
 >
     <div class="page-shell product-inner">
-        <SectionMarker number={2} label="One accessible platform" />
+        <SectionMarker number={1} label="At the bus stop" />
 
         <div class="product-heading-grid">
-            <h2 id="product-heading">Everyday transport, made more accessible.</h2>
+            <h2 id="product-heading">Is this my bus?</h2>
             <p>
-                Start free with the app. Go hands-free with the wearable. Both are
-                built around clearer, more independent journeys.
+                You’re waiting for the 147. Two buses pull up together.
+                The arrival times on your phone tell you the 147 is due,
+                but not whether it’s the bus right in front of you.
             </p>
         </div>
 
@@ -38,18 +39,18 @@
             >
                 <header class="option-meta">
                     <span>01 / Oculis for iPhone</span>
-                    <strong>$0 · Always free</strong>
+                    <strong>Free</strong>
                 </header>
 
                 <div class="option-copy">
-                    <p class="option-type">The everyday transport app</p>
+                    <p class="option-type">Available now</p>
                     <h3 id="app-option-heading">
-                        Plan the journey. Understand what comes next.
+                        Check the bus number.
                     </h3>
                     <p>
-                        Use Oculis as your everyday public transport companion,
-                        with accessibility designed into the experience from the
-                        beginning.
+                        Point your iPhone camera towards the bus. Oculis reads
+                        the number so you can decide whether to board or wait
+                        for the next one.
                     </p>
                 </div>
 
@@ -102,18 +103,20 @@
                 aria-labelledby="wearable-option-heading"
             >
                 <header class="option-meta">
-                    <span>02 / Oculis wearable</span>
-                    <strong>Hardware · Early access</strong>
+                    <span>02 / Oculis smart glasses</span>
+                    <strong>In development</strong>
                 </header>
 
                 <div class="option-copy">
-                    <p class="option-type">The purpose-built companion</p>
+                    <p class="option-type">What we’re working on</p>
                     <h3 id="wearable-option-heading">
-                        The same confidence, without holding your phone.
+                        Keep your hands free.
                     </h3>
                     <p>
-                        A dedicated wearable that extends Oculis with private
-                        vision, audio and haptics for a more seamless journey.
+                        When you’re holding a cane in one hand and groceries in
+                        the other, it’s hard to aim a phone. We’re developing
+                        glasses that can read bus numbers and alert you through
+                        sound and vibration.
                     </p>
                 </div>
 
@@ -126,22 +129,22 @@
                 <div
                     class="wearable-product-visual"
                     role="img"
-                    aria-label="Oculis hands-free wearable prototype with private audio and tactile signals"
+                    aria-label="Oculis smart glasses concept with a camera in the frame"
                 >
                     <span class="wearable-signal signal-one"></span>
                     <span class="wearable-signal signal-two"></span>
                     <img
-                        src="/hardware/oculis-assembled.webp"
+                        src="/hardware/smart-glasses.webp"
                         alt=""
-                        width="1050"
-                        height="1303"
+                        width="1200"
+                        height="600"
                         loading="lazy"
                     />
                     <span class="hands-free-note">Hands-free / private / tactile</span>
                 </div>
 
                 <a class="option-action option-action-primary" href="#early-access">
-                    <span>Join wearable early access</span>
+                    <span>Join the glasses pilot</span>
                     <span aria-hidden="true">→</span>
                 </a>
             </article>
@@ -149,8 +152,7 @@
 
         <p class="product-bridge">
             <span class="braille-bridge" aria-hidden="true"></span>
-            One Oculis experience—from the phone in your hand to the wearable on
-            your chest.
+            Asking someone for help should be a choice.
         </p>
     </div>
 </section>
@@ -428,7 +430,7 @@
         position: relative;
         z-index: 2;
         display: block;
-        width: min(62%, 360px);
+        width: min(94%, 540px);
         height: auto;
         filter: grayscale(1) contrast(1.06) drop-shadow(0 18px 16px rgb(0 0 0 / 15%));
         transform: rotate(-4deg);
@@ -621,7 +623,7 @@
         }
 
         .wearable-product-visual img {
-            width: min(76%, 270px);
+            width: min(96%, 420px);
         }
 
         .wearable-product-visual {

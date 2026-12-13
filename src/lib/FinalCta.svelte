@@ -1,14 +1,15 @@
 <section class="final-cta" id="early-access" data-preview="final-cta" aria-labelledby="cta-heading">
     <div class="page-shell final-cta-inner">
-        <p class="eyebrow">Oculis wearable · Early access</p>
-        <h2 id="cta-heading">Help shape what comes next.</h2>
+        <p class="eyebrow">Smart glasses · Singapore</p>
+        <h2 id="cta-heading">Want to try the glasses?</h2>
         <p class="cta-copy" id="cta-description">
-            Join the wearable pilot, share lived experience, or explore a
-            partnership with the Oculis team.
+            If you’re blind or have low vision and take public transport in
+            Singapore, we’d love to hear what works for you and what’s still
+            difficult. Email us to ask about the pilot.
         </p>
         <div class="cta-actions">
             <a class="primary-action" href="mailto:support@oculis.vision?subject=Oculis%20wearable%20early%20access" aria-describedby="cta-description">
-                Request early access
+                Ask about the pilot
                 <span aria-hidden="true">↗</span>
             </a>
             <a class="secondary-action" href="mailto:support@oculis.vision?subject=Partner%20with%20Oculis" aria-describedby="cta-description">
@@ -24,7 +25,7 @@
             <img src="/oculis-mark-v2.png" alt="" width="46" height="46" />
             <span>oculis</span>
         </a>
-        <p>Independent journeys, built one stop at a time.</p>
+        <p>Navigation tools for blind and low-vision commuters.</p>
         <nav class="footer-links" aria-label="Footer navigation">
             <a href="/support">Support</a>
             <a href="/privacy">Privacy</a>

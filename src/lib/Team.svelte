@@ -11,13 +11,8 @@
 <section class="team-section" id="team" data-preview="team" aria-labelledby="team-heading">
     <div class="page-shell team-grid">
         <div class="team-copy">
-            <SectionMarker number={4} label="The team" />
-            <h2 id="team-heading">Three builders. One very specific problem.</h2>
-            <p>
-                We met while studying applied AI and analytics, then learned the
-                harder—and more important—part together: building with the people
-                who will use what we make.
-            </p>
+            <SectionMarker number={4} label="Oculis" />
+            <h2 id="team-heading">The team.</h2>
         </div>
 
         <ul class="team-list" aria-label="Oculis team members">
@@ -44,7 +39,6 @@
     .team-grid { display: grid; gap: clamp(58px, 8vw, 108px); grid-template-columns: minmax(0, 0.92fr) minmax(460px, 1.08fr); }
     .team-copy { position: sticky; top: 112px; align-self: start; }
     h2 { max-width: 620px; margin: 38px 0 0; font-size: clamp(3.5rem, 5.5vw, 5.7rem); font-weight: 850; letter-spacing: -0.075em; line-height: 0.91; }
-    .team-copy > p { max-width: 500px; margin: 30px 0 0; color: var(--grey); font-size: 1rem; line-height: 1.7; }
     .team-list { margin: 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
     .team-list a { display: grid; min-height: 134px; align-items: center; gap: 22px; padding: 18px 8px; border-bottom: 2px solid var(--ink); color: var(--ink); background: var(--paper); text-decoration: none; grid-template-columns: 34px 88px 1fr auto; transition: color 160ms ease-out, background 160ms ease-out; }
     .team-list a:hover, .team-list a:focus-visible { color: var(--white); background: var(--ink); }
@@ -66,7 +60,6 @@
     @media (max-width: 540px) {
         .team-section { padding-block: 86px; }
         h2 { font-size: clamp(3rem, 14vw, 4rem); }
-        .team-copy > p { font-size: 0.94rem; }
         .team-grid { gap: 52px; }
         .team-list a { min-height: 108px; gap: 14px; padding-inline: 6px; grid-template-columns: 24px 66px 1fr auto; }
         .team-list img { width: 66px; height: 66px; }

@@ -23,7 +23,7 @@
         {
             image: "/innofest.jpg",
             label: "NTU InnovFest",
-            title: "A working product, out in the open",
+            title: "An early wearable prototype",
             copy: "Demonstrating the wearable with Shawn Huang, alongside our field research and plans for what comes next.",
             position: "50% 42%",
             featured: false,
@@ -31,8 +31,8 @@
         {
             image: "/hpc.jpeg",
             label: "Supercomputing Asia",
-            title: "Private AI for everyday journeys",
-            copy: "Showing how private, on-device AI can support more accessible movement through the city.",
+            title: "How Oculis reads bus numbers",
+            copy: "We showed how Oculis can recognise a bus number without sending camera images to a server.",
             position: "50% 45%",
             featured: false,
         },
@@ -44,11 +44,10 @@
         <SectionMarker number={3} label="Where we’ve been" />
 
         <div class="progress-intro">
-            <h2 id="progress-heading">Built with the community.<br />Recognised across Singapore.</h2>
+            <h2 id="progress-heading">Oculis in Singapore.</h2>
             <p>
-                From early fieldwork to national showcases, each step has put
-                Oculis in front of the people who can make accessible journeys
-                the norm.
+                A few places we’ve demonstrated Oculis and talked about
+                getting around Singapore with limited sight.
             </p>
         </div>
 

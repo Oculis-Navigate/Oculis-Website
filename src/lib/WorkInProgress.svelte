@@ -3,6 +3,7 @@
     // @ts-expect-error anime.js v3 ships incomplete type definitions.
     import anime from "animejs";
     import SectionMarker from "./SectionMarker.svelte";
+    import Demo from "./Demo.svelte";
 
     type LayerPosition = {
         x: number;
@@ -15,9 +16,9 @@
         camera: { x: -70, y: -182, rotate: -3 },
         compute: { x: 250, y: -152, rotate: 1 },
         ble: { x: 520, y: -184, rotate: 4 },
-        thermal: { x: -250, y: 176, rotate: -2 },
-        power: { x: 135, y: 188, rotate: 3 },
-        backplate: { x: 505, y: 52, rotate: 7 },
+        thermal: { x: -250, y: 164, rotate: -2 },
+        power: { x: 135, y: 156, rotate: 3 },
+        backplate: { x: 505, y: 94, rotate: 7 },
     };
 
     const mobilePositions: Record<string, LayerPosition> = {
@@ -53,6 +54,12 @@
         let frame = 0;
 
         const buildTimeline = () => {
+            // Fit the full desktop diagram, including captions, below the sticky nav.
+            const scale = Math.min(1, window.innerWidth / 1440, (window.innerHeight - 84) / 780);
+            stage.style.transform = window.innerWidth < 760
+                ? ""
+                : `translate(-50%, -50%) scale(${scale})`;
+
             const layers = stage.querySelectorAll<HTMLElement>("[data-layer]");
             const labels = stage.querySelectorAll<HTMLElement>(".component-label");
             const positions = window.innerWidth < 360
@@ -150,7 +157,7 @@
 <svelte:head>
     <link
         rel="preload"
-        href="/hardware/oculis-assembled.webp"
+        href="/hardware/smart-glasses.webp"
         as="image"
         type="image/webp"
     />
@@ -158,7 +165,6 @@
 
 <section
     class="teardown"
-    id="wearable"
     data-preview="hero"
     aria-labelledby="hero-heading"
     aria-describedby="hero-description"
@@ -170,25 +176,26 @@
                     <span class="braille-cell" aria-hidden="true">
                         <i></i><i></i><i></i><i></i><i></i><i></i>
                     </span>
-                    Wearable prototype in development
+                    Public transport in Singapore
                 </div>
-                <h1 id="hero-heading">Navigate<br />with confidence.</h1>
+                <h1 id="hero-heading">Navigate<br />without<br />having to ask.</h1>
                 <p id="hero-description">
-                    Oculis makes everyday public transport clearer through
-                    accessible journey information, private on-device vision,
-                    audio and haptic cues.
+                    Oculis helps blind and low-vision commuters travel on their
+                    own with confidence. Our free iPhone app lets you check which
+                    bus is pulling up. We’re building smart glasses so you can
+                    do the same hands-free.
                 </p>
                 <div class="hero-actions">
-                    <a class="hero-primary" href="#early-access">Join wearable early access</a>
                     <a
                         class="hero-secondary"
                         href="https://apps.apple.com/app/oculis-vision/id6759597502"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Get the free iOS app (opens in a new tab)"
+                        aria-label="Download Oculis Vision on the App Store (opens in a new tab)"
                     >
-                        Get the free iOS app
+                        <img src="/app-store.svg" alt="Download on the App Store" width="156" height="52" />
                     </a>
+                    <a class="hero-primary" href="#wearable">Explore the glasses</a>
                 </div>
             </div>
 
@@ -197,20 +204,24 @@
                 <b aria-hidden="true">↓</b>
             </div>
 
-            <div class="assembled-device">
+            <figure class="assembled-device">
                 <img
-                    src="/hardware/oculis-assembled.webp"
-                    alt="Oculis wearable pendant prototype"
-                    width="1145"
-                    height="1374"
+                    src="/hardware/smart-glasses.webp"
+                    alt="Oculis smart glasses concept with a camera built into the frame"
+                    width="1200"
+                    height="600"
                     fetchpriority="high"
                 />
-            </div>
+                <figcaption>Oculis smart glasses · In development</figcaption>
+            </figure>
 
         </div>
     </div>
 
+    <Demo />
+
     <section
+        id="wearable"
         class="exploded-scroll"
         data-preview="exploded"
         bind:this={explodedSection}
@@ -221,33 +232,33 @@
             <div class="exploded-stage" bind:this={explodedStage}>
                 <div class="exploded-heading">
                     <div class="exploded-section-marker">
-                        <SectionMarker number={1} label="Hardware system" />
+                        <SectionMarker number={2} label="Smart glasses · In development" />
                     </div>
-                    <h2 id="exploded-heading">Built from the inside out.</h2>
+                    <h2 id="exploded-heading">Inside the glasses.</h2>
                     <p id="exploded-description">
-                        Seven components, separated as you scroll.
+                        We’re designing the glasses to read bus numbers locally, without sending images to a server.
                     </p>
                 </div>
 
                 <div class="exploded-device" aria-hidden="true">
                     <img
-                        src="/hardware/oculis-assembled.webp"
+                        src="/hardware/smart-glasses.webp"
                         alt=""
-                        width="1145"
-                        height="1374"
+                        width="1200"
+                        height="600"
                     />
                 </div>
 
             <figure class="hardware-layer front-shell" data-layer="front-shell">
                 <img
-                    src="/hardware/front-shell.webp"
+                    src="/hardware/glasses-frame.webp"
                     alt=""
-                    width="1145"
-                    height="1374"
+                    width="800"
+                    height="480"
                 />
                 <figcaption class="component-label">
-                    <strong>Front shell</strong>
-                    <span>Machined face · twin strap anchors</span>
+                    <strong>Front frame</strong>
+                    <span>Clear lenses · camera mount</span>
                 </figcaption>
             </figure>
 
@@ -318,14 +329,14 @@
 
             <figure class="hardware-layer backplate" data-layer="backplate">
                 <img
-                    src="/hardware/magnetic-backplate.webp"
+                    src="/hardware/glasses-temples.webp"
                     alt=""
-                    width="1149"
-                    height="1368"
+                    width="800"
+                    height="480"
                 />
                 <figcaption class="component-label">
-                    <strong>Magnetic backplate</strong>
-                    <span>Anti-slip chest pad · stable in motion</span>
+                    <strong>Temple arms</strong>
+                    <span>Magnetic covers · electronics housing</span>
                 </figcaption>
             </figure>
             </div>
@@ -385,7 +396,7 @@
         z-index: 30;
         top: 34px;
         left: 72px;
-        max-width: 440px;
+        max-width: 385px;
     }
 
     .exploded-section-marker {
@@ -413,8 +424,8 @@
         z-index: 12;
         top: 50%;
         left: 50%;
-        width: 330px;
-        margin: -198px 0 0 -165px;
+        width: 600px;
+        margin: -150px 0 0 -300px;
         transform-origin: center;
         will-change: transform, opacity;
     }
@@ -469,7 +480,7 @@
         max-width: 640px;
         margin: 0;
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 6.4rem;
+        font-size: 6rem;
         font-weight: 800;
         letter-spacing: -0.075em;
         line-height: 0.88;
@@ -486,7 +497,9 @@
 
     .hero-actions {
         display: flex;
-        gap: 10px;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
         margin-top: 30px;
     }
 
@@ -507,6 +520,20 @@
             background 120ms linear,
             box-shadow 120ms linear,
             transform 120ms linear;
+    }
+
+    .hero-actions .hero-secondary {
+        flex: none;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 9px;
+    }
+
+    .hero-secondary img {
+        display: block;
+        width: clamp(120px, 38vw, 156px);
+        height: auto;
     }
 
     .hero-actions .hero-primary {
@@ -563,9 +590,16 @@
 
     .assembled-device {
         z-index: 10;
-        width: 365px;
-        margin: -219px 0 0 -183px;
-        transform: translate(300px, 16px) scale(1.08);
+        left: 51%;
+        width: 620px;
+        transform: translateY(-50%);
+    }
+
+    .assembled-device figcaption {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--grey);
     }
 
     .hardware-layer {
@@ -589,8 +623,8 @@
 
     .front-shell {
         z-index: 9;
-        width: 260px;
-        margin: -156px 0 0 -130px;
+        width: 300px;
+        margin: -90px 0 0 -150px;
     }
 
     .camera {
@@ -625,8 +659,8 @@
 
     .backplate {
         z-index: 3;
-        width: 235px;
-        margin: -140px 0 0 -118px;
+        width: 270px;
+        margin: -81px 0 0 -135px;
     }
 
     .component-label {
@@ -660,22 +694,19 @@
     }
 
     @media (max-width: 1500px) and (min-width: 1201px) {
-        .device-stage,
-        .exploded-stage {
+        .device-stage {
             transform: translate(-50%, -50%) scale(0.88);
         }
     }
 
     @media (max-width: 1200px) and (min-width: 961px) {
-        .device-stage,
-        .exploded-stage {
+        .device-stage {
             transform: translate(-50%, -50%) scale(0.72);
         }
     }
 
     @media (max-width: 960px) and (min-width: 760px) {
-        .device-stage,
-        .exploded-stage {
+        .device-stage {
             transform: translate(-50%, -50%) scale(0.61);
         }
     }
@@ -698,7 +729,7 @@
             width: 100%;
             height: auto;
             min-height: calc(100svh - 68px);
-            padding: clamp(72px, 12vh, 108px) 20px 46px;
+            padding: clamp(36px, 6vh, 72px) 20px 36px;
             transform: none;
             flex-direction: column;
         }
@@ -720,7 +751,7 @@
 
         .hero-message h1 {
             max-width: 100%;
-            font-size: clamp(3.8rem, 17.4vw, 4.45rem);
+            font-size: min(13.8vw, 4.45rem);
             line-height: 0.92;
         }
 
@@ -732,13 +763,13 @@
 
         .hero-actions {
             width: 100%;
+            gap: 10px;
             margin-top: 23px;
         }
 
-        .hero-actions a {
-            min-height: 50px;
-            flex: 1 1 auto;
-            padding-inline: 12px;
+        .hero-actions .hero-primary {
+            min-height: clamp(40px, 12.67vw, 52px);
+            padding-inline: 14px;
             font-size: 0.78rem;
         }
 
@@ -754,8 +785,8 @@
             position: relative;
             top: auto;
             left: auto;
-            width: min(76vw, 300px);
-            margin: 104px auto 0;
+            width: min(100%, 480px);
+            margin: 48px auto 0;
             transform: none;
             order: 2;
         }
@@ -803,8 +834,8 @@
 
         .exploded-device {
             top: 330px;
-            width: 230px;
-            margin: -138px 0 0 -115px;
+            width: 320px;
+            margin: -80px 0 0 -160px;
         }
 
         .hardware-layer {
@@ -812,8 +843,8 @@
         }
 
         .front-shell {
-            width: 120px;
-            margin: -72px 0 0 -60px;
+            width: 140px;
+            margin: -42px 0 0 -70px;
         }
 
         .camera {
@@ -842,8 +873,8 @@
         }
 
         .backplate {
-            width: 100px;
-            margin: -60px 0 0 -50px;
+            width: 140px;
+            margin: -42px 0 0 -70px;
         }
 
         .component-label {
