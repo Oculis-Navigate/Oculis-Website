@@ -45,10 +45,6 @@
 
         <div class="progress-intro">
             <h2 id="progress-heading">Oculis in Singapore.</h2>
-            <p>
-                A few places we’ve demonstrated Oculis and talked about
-                getting around Singapore with limited sight.
-            </p>
         </div>
 
         <div class="stream-label">
@@ -91,9 +87,8 @@
 
 <style>
     .progress-section { padding: 128px 0 108px; color: var(--ink); background: var(--paper); }
-    .progress-intro { display: grid; align-items: end; gap: clamp(40px, 6vw, 86px); margin-top: 38px; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr); }
+    .progress-intro { margin-top: 38px; }
     h2 { max-width: 900px; margin: 0; font-size: clamp(3.8rem, 6.2vw, 6.3rem); font-weight: 850; letter-spacing: -0.078em; line-height: 0.9; }
-    .progress-intro > p { max-width: 440px; margin: 0; color: var(--grey); font-size: 1rem; line-height: 1.72; }
     .stream-label { display: flex; align-items: center; justify-content: space-between; margin-top: 86px; padding: 15px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.66rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
     .moments-grid { display: grid; border-left: 2px solid var(--ink); grid-template-columns: repeat(3, minmax(0, 1fr)); }
     article { overflow: hidden; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--paper); }
@@ -112,7 +107,6 @@
 
     @media (max-width: 820px) {
         .progress-section { padding-block: 104px 90px; }
-        .progress-intro { align-items: start; gap: 28px; grid-template-columns: 1fr; }
         h2 { font-size: clamp(3.3rem, 11vw, 5.1rem); }
         .moments-grid { grid-template-columns: 1fr; }
         article.featured { display: block; grid-column: auto; }
@@ -123,7 +117,6 @@
     @media (max-width: 540px) {
         .progress-section { padding-block: 86px 72px; }
         h2 { font-size: clamp(3rem, 14vw, 4rem); }
-        .progress-intro > p { font-size: 0.94rem; }
         .stream-label { margin-top: 58px; }
         .moment-image, .featured .moment-image { height: 252px; }
         .moment-copy, .featured .moment-copy { padding: 24px 22px 28px; }

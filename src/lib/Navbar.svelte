@@ -20,8 +20,10 @@
             {#each sections as section}
                 <li>
                     <a href={section.href}>
-                        <span class="nav-index" aria-hidden="true">{section.number}</span>
-                        <span>{section.label}</span>
+                        <span class="nav-label">
+                            <span class="nav-index" aria-hidden="true">{section.number}</span>
+                            <span class="nav-text">{section.label}</span>
+                        </span>
                     </a>
                 </li>
             {/each}
@@ -104,12 +106,10 @@
     }
 
     .desktop-nav a {
-        position: relative;
         display: flex;
         min-height: 84px;
         padding-inline: 2px;
         align-items: center;
-        gap: 8px;
         color: var(--ink, #050505);
         font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
         font-size: 0.67rem;
@@ -119,21 +119,25 @@
         text-transform: uppercase;
     }
 
-    .desktop-nav a::after {
-        position: absolute;
-        right: 0;
-        bottom: -2px;
-        left: 0;
-        height: 4px;
-        background: var(--ink, #050505);
-        content: "";
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 140ms ease-out;
+    .nav-label {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
     }
 
-    .desktop-nav a:hover::after,
-    .desktop-nav a:focus-visible::after {
+    .nav-label::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -4px;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 240ms ease-out;
+    }
+
+    .desktop-nav a:is(:hover, :focus-visible) .nav-label::after {
         transform: scaleX(1);
     }
 
@@ -141,12 +145,20 @@
         color: #5f5e59;
         font-size: 0.54rem;
         letter-spacing: 0.02em;
-        transition: color 120ms linear;
     }
 
-    .desktop-nav a:hover .nav-index,
-    .desktop-nav a:focus-visible .nav-index {
+    .nav-text {
+        color: #484743;
+    }
+
+    .nav-index,
+    .nav-text {
+        transition: color 240ms ease-out, transform 240ms ease-out;
+    }
+
+    .desktop-nav a:is(:hover, :focus-visible) .nav-label > span {
         color: var(--ink, #050505);
+        transform: translateY(-1px);
     }
 
     .nav-cta {
@@ -204,8 +216,11 @@
         }
 
         .desktop-nav a {
-            gap: 5px;
             font-size: 0.59rem;
+        }
+
+        .nav-label {
+            gap: 5px;
         }
     }
 
@@ -235,10 +250,15 @@
 
     @media (prefers-reduced-motion: reduce) {
         .skip-link,
-        .desktop-nav a::after,
+        .nav-label::after,
         .nav-index,
+        .nav-text,
         .nav-cta {
             transition: none;
+        }
+
+        .desktop-nav a:is(:hover, :focus-visible) .nav-label > span {
+            transform: none;
         }
     }
 </style>

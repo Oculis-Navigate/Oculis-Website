@@ -29,16 +29,11 @@
 
 <section class="press-section" id="press" data-preview="press" aria-labelledby="press-heading">
     <div class="page-shell">
-        <div class="press-intro">
-            <div>
-                <div class="stream-label">
-                    <span>Press coverage</span>
-                    <span>03 stories</span>
-                </div>
-                <h2 id="press-heading">In the news.</h2>
-            </div>
-            <p>Coverage of Oculis, the people behind it and our approach to accessible transport.</p>
+        <div class="stream-label">
+            <span>Press coverage</span>
+            <span>03 stories</span>
         </div>
+        <h2 id="press-heading">In the news.</h2>
 
         <ul class="press-grid">
             {#each stories as story, index}
@@ -68,10 +63,8 @@
 
 <style>
     .press-section { padding: 0 0 138px; border-bottom: 2px solid var(--ink); color: var(--ink); background: var(--paper); }
-    .press-intro { display: grid; align-items: end; gap: clamp(40px, 6vw, 86px); grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr); }
     .stream-label { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.66rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
     h2 { margin: 32px 0 0; font-size: clamp(3.8rem, 6.2vw, 6.3rem); font-weight: 850; letter-spacing: -0.078em; line-height: 0.9; }
-    .press-intro > p { max-width: 420px; margin: 0; color: var(--grey); font-size: 1rem; line-height: 1.72; }
     .press-grid { display: grid; margin: 70px 0 0; padding: 0; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; }
     .press-grid > li { display: flex; min-width: 0; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
     .press-grid > li > a { display: flex; width: 100%; min-height: 420px; justify-content: space-between; padding: 28px; color: var(--ink); background: var(--paper); text-decoration: none; flex-direction: column; transition: background 180ms ease-out; }
@@ -96,14 +89,12 @@
 
     @media (max-width: 820px) {
         .press-section { padding-bottom: 104px; }
-        .press-intro { align-items: start; gap: 28px; grid-template-columns: 1fr; }
         h2 { font-size: clamp(3.3rem, 11vw, 5.1rem); }
     }
 
     @media (max-width: 540px) {
         .press-section { padding-bottom: 86px; }
         h2 { font-size: clamp(3rem, 14vw, 4rem); }
-        .press-intro > p { font-size: 0.94rem; }
         .press-grid { margin-top: 50px; grid-template-columns: 1fr; }
         .press-grid > li, .press-grid > li.featured { grid-column: auto; }
         .press-grid > li > a { min-height: 330px; padding: 23px; }
