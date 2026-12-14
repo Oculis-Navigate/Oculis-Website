@@ -30,8 +30,7 @@
 <section class="trust-strip" aria-labelledby="trust-heading">
     <div class="page-shell trust-inner">
         <header class="trust-copy">
-            <p>Built with</p>
-            <h2 id="trust-heading">Organisations that care about access.</h2>
+            <h2 id="trust-heading">Our partners.</h2>
         </header>
 
         <ol class="partner-list" aria-label="Organisations supporting Oculis">
@@ -84,24 +83,15 @@
         flex-direction: column;
     }
 
-    .trust-copy p,
     .partner-index,
     .partner-name,
     .partner-arrow {
         font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     }
 
-    .trust-copy p {
-        margin: 0;
-        font-size: 0.66rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-    }
-
     .trust-copy h2 {
         max-width: 370px;
-        margin: 15px 0 0;
+        margin: 0;
         font-size: clamp(1.9rem, 2.35vw, 2.75rem);
         font-weight: 800;
         letter-spacing: -0.055em;

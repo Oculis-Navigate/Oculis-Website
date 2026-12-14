@@ -176,14 +176,14 @@
                     <span class="braille-cell" aria-hidden="true">
                         <i></i><i></i><i></i><i></i><i></i><i></i>
                     </span>
-                    Public transport in Singapore
+                    Accessible navigation · Singapore
                 </div>
                 <h1 id="hero-heading">Navigate<br />without<br />having to ask.</h1>
                 <p id="hero-description">
-                    Oculis helps blind and low-vision commuters travel on their
-                    own with confidence. Our free iPhone app lets you check which
-                    bus is pulling up. We’re building smart glasses so you can
-                    do the same hands-free.
+                    Where you go and when you leave shouldn’t depend on who’s
+                    free to come along. Oculis helps people who are blind or have
+                    low vision take public transport on their own with confidence,
+                    even on unfamiliar routes.
                 </p>
                 <div class="hero-actions">
                     <a
@@ -199,20 +199,14 @@
                 </div>
             </div>
 
-            <div class="hero-scroll">
-                <span>Scroll to continue</span>
-                <b aria-hidden="true">↓</b>
-            </div>
-
             <figure class="assembled-device">
                 <img
                     src="/hardware/smart-glasses.webp"
-                    alt="Oculis smart glasses concept with a camera built into the frame"
+                    alt="Oculis smart glasses with a camera built into the frame"
                     width="1200"
                     height="600"
                     fetchpriority="high"
                 />
-                <figcaption>Oculis smart glasses · In development</figcaption>
             </figure>
 
         </div>
@@ -232,11 +226,11 @@
             <div class="exploded-stage" bind:this={explodedStage}>
                 <div class="exploded-heading">
                     <div class="exploded-section-marker">
-                        <SectionMarker number={2} label="Smart glasses · In development" />
+                        <SectionMarker number={2} label="Smart glasses · In testing" />
                     </div>
                     <h2 id="exploded-heading">Inside the glasses.</h2>
                     <p id="exploded-description">
-                        We’re designing the glasses to read bus numbers locally, without sending images to a server.
+                        The camera and processor work together to recognise what’s ahead without sending images to a server.
                     </p>
                 </div>
 
@@ -554,31 +548,6 @@
         outline-offset: 4px;
     }
 
-    .hero-scroll {
-        position: absolute;
-        z-index: 30;
-        bottom: 36px;
-        left: 72px;
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-        font-size: 0.67rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        will-change: opacity;
-    }
-
-    .hero-scroll b {
-        display: grid;
-        width: 30px;
-        height: 30px;
-        place-items: center;
-        border: 1px solid var(--ink, #050505);
-        border-radius: 50%;
-    }
-
     .assembled-device,
     .hardware-layer {
         position: absolute;
@@ -593,13 +562,6 @@
         left: 51%;
         width: 620px;
         transform: translateY(-50%);
-    }
-
-    .assembled-device figcaption {
-        margin-top: 20px;
-        text-align: center;
-        font-size: 0.85rem;
-        color: var(--grey);
     }
 
     .hardware-layer {
@@ -771,14 +733,6 @@
             min-height: clamp(40px, 12.67vw, 52px);
             padding-inline: 14px;
             font-size: 0.78rem;
-        }
-
-        .hero-scroll {
-            position: relative;
-            bottom: auto;
-            left: auto;
-            margin-top: 68px;
-            order: 3;
         }
 
         .assembled-device {

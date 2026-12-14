@@ -2,9 +2,9 @@
     import SectionMarker from "./SectionMarker.svelte";
 
     const appFeatures = [
-        "Plan and compare public transport journeys",
-        "Scan to identify the bus arriving in front of you",
-        "Find accessible MRT exits and station facilities",
+        "Compare routes by walking time and transfers",
+        "Check platforms, stops and station exits",
+        "Hear arriving bus numbers with the camera scanner",
     ];
 
     const wearableFeatures = [
@@ -21,16 +21,9 @@
     aria-labelledby="product-heading"
 >
     <div class="page-shell product-inner">
-        <SectionMarker number={1} label="At the bus stop" />
+        <SectionMarker number={1} label="How it works" />
 
-        <div class="product-heading-grid">
-            <h2 id="product-heading">Is this my bus?</h2>
-            <p>
-                You’re waiting for the 147. Two buses pull up together.
-                The arrival times on your phone tell you the 147 is due,
-                but not whether it’s the bus right in front of you.
-            </p>
-        </div>
+        <h2 id="product-heading" class="sr-only">Oculis for iPhone and smart glasses</h2>
 
         <div class="product-options" role="group" aria-label="Ways to use Oculis">
             <article
@@ -45,12 +38,13 @@
                 <div class="option-copy">
                     <p class="option-type">Available now</p>
                     <h3 id="app-option-heading">
-                        Check the bus number.
+                        Follow your route step by step.
                     </h3>
                     <p>
-                        Point your iPhone camera towards the bus. Oculis reads
-                        the number so you can decide whether to board or wait
-                        for the next one.
+                        With VoiceOver, you can hear where to get off, which
+                        station exit to take and how far you’ll need to walk.
+                        If you’re unsure along the way, you can check the next
+                        step yourself.
                     </p>
                 </div>
 
@@ -104,19 +98,18 @@
             >
                 <header class="option-meta">
                     <span>02 / Oculis smart glasses</span>
-                    <strong>In development</strong>
+                    <strong>In testing</strong>
                 </header>
 
                 <div class="option-copy">
-                    <p class="option-type">What we’re working on</p>
+                    <p class="option-type">Pilot programme</p>
                     <h3 id="wearable-option-heading">
                         Keep your hands free.
                     </h3>
                     <p>
-                        When you’re holding a cane in one hand and groceries in
-                        the other, it’s hard to aim a phone. We’re developing
-                        glasses that can read bus numbers and alert you through
-                        sound and vibration.
+                        If you’re holding a cane or carrying groceries, you can
+                        leave your phone in your pocket. We’re testing how the
+                        glasses can give you directions through sound and vibration.
                     </p>
                 </div>
 
@@ -129,7 +122,7 @@
                 <div
                     class="wearable-product-visual"
                     role="img"
-                    aria-label="Oculis smart glasses concept with a camera in the frame"
+                    aria-label="Oculis smart glasses with a camera in the frame"
                 >
                     <span class="wearable-signal signal-one"></span>
                     <span class="wearable-signal signal-two"></span>
@@ -169,34 +162,9 @@
         min-width: 0;
     }
 
-    .product-heading-grid {
-        display: grid;
-        align-items: end;
-        gap: clamp(36px, 5vw, 72px);
-        margin-top: 32px;
-        grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
-    }
-
-    .product-heading-grid h2 {
-        max-width: 900px;
-        margin: 0;
-        font-size: clamp(3.5rem, 5.5vw, 5.7rem);
-        font-weight: 800;
-        letter-spacing: -0.073em;
-        line-height: 0.92;
-    }
-
-    .product-heading-grid p {
-        max-width: 510px;
-        margin: 0;
-        color: var(--grey);
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-
     .product-options {
         display: grid;
-        margin-top: 78px;
+        margin-top: 36px;
         border-top: 2px solid var(--ink);
         border-left: 2px solid var(--ink);
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -537,16 +505,6 @@
     }
 
     @media (max-width: 820px) {
-        .product-heading-grid {
-            align-items: start;
-            gap: 27px;
-            grid-template-columns: 1fr;
-        }
-
-        .product-heading-grid p {
-            max-width: 620px;
-        }
-
         .product-options {
             grid-template-columns: 1fr;
         }
@@ -559,14 +517,6 @@
     @media (max-width: 540px) {
         .product-section {
             padding: 86px 0;
-        }
-
-        .product-heading-grid h2 {
-            font-size: clamp(2.8rem, 13.4vw, 4rem);
-        }
-
-        .product-options {
-            margin-top: 58px;
         }
 
         .product-option {
